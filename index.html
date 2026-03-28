@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Little Bar | Bar Deportivo en Zaragoza</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bar: {
+                            dark: '#111827', // Gray-900
+                            darker: '#030712', // Gray-950
+                            accent: '#F59E0B', // Amber-500
+                            accentHover: '#D97706', // Amber-600
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, .font-heading { font-family: 'Poppins', sans-serif; }
+        
+        /* Modal animations */
+        .modal-enter { animation: fadeIn 0.3s ease-out forwards; }
+        .modal-exit { animation: fadeOut 0.3s ease-in forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        @keyframes fadeOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.95); } }
+        
+        /* Hero background overlay */
+        .bg-hero-pattern {
+            background-image: linear-gradient(to bottom, rgba(3, 7, 18, 0.8), rgba(3, 7, 18, 0.95)), url('https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="bg-bar-darker text-gray-200 antialiased flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <header class="fixed w-full top-0 z-50 bg-bar-darker/90 backdrop-blur-md border-b border-gray-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i data-lucide="beer" class="h-8 w-8 text-bar-accent"></i>
+                    <span class="font-heading font-bold text-2xl text-white tracking-tight">The Little Bar</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-300 hover:text-bar-accent transition-colors font-medium">Inicio</a>
+                    <a href="#juegos" class="text-gray-300 hover:text-bar-accent transition-colors font-medium">Juegos & Deportes</a>
+                    <a href="#info" class="text-gray-300 hover:text-bar-accent transition-colors font-medium">Información</a>
+                    <a href="#contacto" class="text-gray-300 hover:text-bar-accent transition-colors font-medium">Ubicación</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-bar-dark border-b border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-bar-accent hover:bg-gray-800 rounded-md">Inicio</a>
+                <a href="#juegos" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-bar-accent hover:bg-gray-800 rounded-md">Juegos & Deportes</a>
+                <a href="#info" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-bar-accent hover:bg-gray-800 rounded-md">Información</a>
+                <a href="#contacto" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-bar-accent hover:bg-gray-800 rounded-md">Ubicación</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section id="inicio" class="relative pt-20 pb-32 flex items-center min-h-[90vh] bg-hero-pattern">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-900/80 border border-gray-700 mb-6">
+                    <div class="flex items-center text-yellow-400">
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <span class="ml-1 font-bold">4,8</span>
+                    </div>
+                    <span class="text-gray-400 text-sm">| (72 reseñas)</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 font-heading tracking-tight">
+                    Tu <span class="text-bar-accent">Bar Deportivo</span><br/> en Zaragoza
+                </h1>
+                
+                <p class="mt-4 text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto font-light mb-10">
+                    Disfruta de la mejor cerveza, ambiente increíble y todos los partidos en nuestra pantalla gigante. Billar, futbolín, dardos y mucho más.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#contacto" class="px-8 py-4 bg-bar-accent hover:bg-bar-accentHover text-black font-bold rounded-lg transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="map-pin" class="h-5 w-5"></i> Cómo llegar
+                    </a>
+                    <a href="#juegos" class="px-8 py-4 bg-transparent border-2 border-gray-500 hover:border-white text-white font-bold rounded-lg transition-colors flex items-center justify-center gap-2">
+                        Ver Instalaciones <i data-lucide="arrow-down" class="h-5 w-5"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Features (Games & Sports) -->
+        <section id="juegos" class="py-20 bg-bar-dark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">No solo vienes a beber</h2>
+                    <p class="text-gray-400 text-lg max-w-2xl mx-auto">Contamos con las mejores instalaciones para que tus tardes y noches sean inolvidables. Reta a tus amigos y vive el deporte a lo grande.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Pantalla Gigante -->
+                    <div class="bg-gray-800/50 rounded-2xl p-6 border border-gray-700 hover:border-bar-accent transition-colors group">
+                        <div class="h-14 w-14 bg-bar-accent/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="tv" class="h-8 w-8 text-bar-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Pantalla Gigante</h3>
+                        <p class="text-gray-400">Vive el fútbol, baloncesto y los mejores eventos deportivos como si estuvieras en el estadio. La mejor calidad de imagen para que no te pierdas ni un detalle.</p>
+                    </div>
+
+                    <!-- Billar -->
+                    <div class="bg-gray-800/50 rounded-2xl p-6 border border-gray-700 hover:border-bar-accent transition-colors group">
+                        <div class="h-14 w-14 bg-blue-500/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <!-- Custom SVG for Pool since Lucide doesn't have a specific pool icon -->
+                            <svg class="h-8 w-8 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <text x="12" y="16" font-size="10" text-anchor="middle" fill="currentColor" stroke="none" font-weight="bold">8</text>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Billar</h3>
+                        <p class="text-gray-400">Mesa de billar en perfecto estado. Tiza tu taco, calcula tu tiro y demuestra quién manda en el tapete verde.</p>
+                    </div>
+
+                    <!-- Futbolín -->
+                    <div class="bg-gray-800/50 rounded-2xl p-6 border border-gray-700 hover:border-bar-accent transition-colors group">
+                        <div class="h-14 w-14 bg-green-500/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="users" class="h-8 w-8 text-green-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Futbolín</h3>
+                        <p class="text-gray-400">El clásico que nunca falla. Clásicos piques entre amigos, ruletas prohibidas y mucha diversión asegurada.</p>
+                    </div>
+
+                    <!-- Dardos -->
+                    <div class="bg-gray-800/50 rounded-2xl p-6 border border-gray-700 hover:border-bar-accent transition-colors group">
+                        <div class="h-14 w-14 bg-red-500/20 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="target" class="h-8 w-8 text-red-500"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Dardos</h3>
+                        <p class="text-gray-400">Afina tu puntería en nuestra diana electrónica. Ideal para jugar en grupo mientras disfrutas de unas buenas pintas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Info & Services -->
+        <section id="info" class="py-16 bg-bar-darker border-y border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="p-4">
+                        <i data-lucide="coins" class="h-10 w-10 text-bar-accent mx-auto mb-4"></i>
+                        <h4 class="text-lg font-bold text-white mb-2">Precios Económicos</h4>
+                        <p class="text-gray-400">Entre 1€ y 10€ por persona. Disfruta sin vaciar tu cartera.</p>
+                    </div>
+                    <div class="p-4 border-y md:border-y-0 md:border-x border-gray-800">
+                        <i data-lucide="utensils-crossed" class="h-10 w-10 text-bar-accent mx-auto mb-4"></i>
+                        <h4 class="text-lg font-bold text-white mb-2">Servicios</h4>
+                        <ul class="text-gray-400 space-y-1">
+                            <li class="flex items-center justify-center gap-2"><i data-lucide="check" class="h-4 w-4 text-green-500"></i> Comer allí</li>
+                            <li class="flex items-center justify-center gap-2"><i data-lucide="check" class="h-4 w-4 text-green-500"></i> Para llevar</li>
+                            <li class="flex items-center justify-center gap-2"><i data-lucide="x" class="h-4 w-4 text-red-500"></i> No a domicilio</li>
+                        </ul>
+                    </div>
+                    <div class="p-4">
+                        <i data-lucide="clock" class="h-10 w-10 text-bar-accent mx-auto mb-4"></i>
+                        <h4 class="text-lg font-bold text-white mb-2">Horario</h4>
+                        <p class="text-gray-400">Abierto todos los días.<br/>De 16:00 a 02:30.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location & Contact -->
+        <section id="contacto" class="py-20 bg-bar-dark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gray-900 rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row border border-gray-800">
+                    <!-- Text Info -->
+                    <div class="p-8 md:p-12 lg:w-1/2 flex flex-col justify-center">
+                        <h2 class="text-3xl font-bold text-white mb-6">Visítanos</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-gray-800 p-3 rounded-lg mt-1">
+                                    <i data-lucide="map-pin" class="h-6 w-6 text-bar-accent"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold mb-1">Dirección</h4>
+                                    <p class="text-gray-400">C. de la Milagrosa, 7, local 10<br/>Delicias, 50009 Zaragoza</p>
+                                    <p class="text-sm text-gray-500 mt-1">Plus Code: J3WV+8P Zaragoza</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="bg-gray-800 p-3 rounded-lg mt-1">
+                                    <i data-lucide="instagram" class="h-6 w-6 text-bar-accent"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold mb-1">Redes Sociales</h4>
+                                    <a href="https://instagram.com" target="_blank" class="text-gray-400 hover:text-bar-accent transition-colors flex items-center gap-1">
+                                        @thelittlebar <i data-lucide="external-link" class="h-3 w-3"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-10 flex flex-wrap gap-4">
+                            <a href="https://www.google.com/maps/search/?api=1&query=C.+de+la+Milagrosa,+7,+Zaragoza" target="_blank" class="px-6 py-3 bg-white text-black font-bold rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-2">
+                                <i data-lucide="map" class="h-5 w-5"></i> Abrir en Maps
+                            </a>
+                            <button onclick="navigator.clipboard.writeText('C. de la Milagrosa, 7, local 10, 50009 Zaragoza'); alert('Dirección copiada al portapapeles');" class="px-6 py-3 bg-gray-800 text-white font-bold rounded-lg hover:bg-gray-700 transition-colors flex items-center gap-2">
+                                <i data-lucide="copy" class="h-5 w-5"></i> Copiar Dirección
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Map Placeholder -->
+                    <div class="lg:w-1/2 min-h-[400px] bg-gray-800 relative">
+                        <!-- We use an image as a map placeholder for the demo -->
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1000" alt="Mapa de Zaragoza" class="w-full h-full object-cover opacity-60">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="bg-bar-darker/90 backdrop-blur-sm p-4 rounded-xl border border-bar-accent flex flex-col items-center">
+                                <i data-lucide="map-pin" class="h-8 w-8 text-bar-accent mb-2"></i>
+                                <span class="text-white font-bold">The Little Bar</span>
+                                <span class="text-sm text-gray-400">Delicias, Zaragoza</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-bar-darker border-t border-gray-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-10">
+                <div class="flex items-center gap-2 mb-6 md:mb-0">
+                    <i data-lucide="beer" class="h-6 w-6 text-bar-accent"></i>
+                    <span class="font-heading font-bold text-xl text-white">The Little Bar</span>
+                </div>
+                
+                <!-- Legal Links -->
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+                    <button onclick="openModal('modal-aviso')" class="hover:text-white transition-colors">Aviso Legal</button>
+                    <button onclick="openModal('modal-privacidad')" class="hover:text-white transition-colors">Política de Privacidad</button>
+                    <button onclick="openModal('modal-cookies')" class="hover:text-white transition-colors">Política de Cookies</button>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 The Little Bar. Todos los derechos reservados.</p>
+                <p class="mt-2 md:mt-0">Desarrollado para ofrecer el mejor ambiente.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- LEGAL PAGES MODALS (COMPLETELY DETAILED)   -->
+    <!-- ========================================== -->
+
+    <!-- Modal Backdrop -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+        
+        <!-- Aviso Legal Modal -->
+        <div id="modal-aviso" class="modal-content hidden bg-gray-900 border border-gray-700 rounded-2xl w-full max-w-4xl max-h-[85vh] overflow-hidden flex flex-col relative">
+            <div class="p-6 border-b border-gray-800 flex justify-between items-center bg-gray-900 sticky top-0 z-10">
+                <h2 class="text-2xl font-bold text-white">Aviso Legal</h2>
+                <button onclick="closeModals()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="h-6 w-6"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto text-gray-300 space-y-4 text-sm leading-relaxed">
+                <p>En cumplimiento de lo dispuesto en la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), The Little Bar proporciona a los usuarios la siguiente información:</p>
+                
+                <h3 class="text-lg font-bold text-white mt-4">1. Datos Identificativos</h3>
+                <ul class="list-disc pl-5 space-y-1 text-gray-400">
+                    <li><strong>Titular:</strong> The Little Bar SL (Denominación social ficticia a efectos de este ejemplo)</li>
+                    <li><strong>NIF/CIF:</strong> B-12345678</li>
+                    <li><strong>Domicilio Social:</strong> C. de la Milagrosa, 7, local 10, Delicias, 50009 Zaragoza, España.</li>
+                    <li><strong>Contacto:</strong> contacto@thelittlebar.ejemplo (Correo ficticio)</li>
+                </ul>
+
+                <h3 class="text-lg font-bold text-white mt-4">2. Objeto y Ámbito de Aplicación</h3>
+                <p>Las presentes Condiciones Generales regulan el uso (incluyendo el mero acceso) de las páginas web integrantes del sitio web de The Little Bar, incluidos los contenidos y servicios puestos a disposición en ellas. Toda persona que acceda al sitio web ("Usuario") acepta someterse a las Condiciones Generales vigentes en cada momento del sitio web.</p>
+
+                <h3 class="text-lg font-bold text-white mt-4">3. Propiedad Intelectual e Industrial</h3>
+                <p>El diseño del portal y sus códigos fuente, así como los logos, marcas y demás signos distintivos que aparecen en el mismo pertenecen a The Little Bar y están protegidos por los correspondientes derechos de propiedad intelectual e industrial.</p>
+                <p>Queda prohibida su reproducción, distribución, comunicación pública, transformación o cualquier otra actividad similar o análoga, salvo que medie expresa autorización por escrito de The Little Bar.</p>
+
+                <h3 class="text-lg font-bold text-white mt-4">4. Responsabilidad de los Contenidos</h3>
+                <p>The Little Bar no se hace responsable de la legalidad de otros sitios web de terceros desde los que pueda accederse al portal. Tampoco responde por la legalidad de otros sitios web de terceros, que pudieran estar vinculados o enlazados desde este portal.</p>
+                <p>The Little Bar se reserva el derecho a realizar cambios en el sitio web sin previo aviso, al objeto de mantener actualizada su información, añadiendo, modificando, corrigiendo o eliminando los contenidos publicados o el diseño del portal.</p>
+
+                <h3 class="text-lg font-bold text-white mt-4">5. Ley Aplicable y Jurisdicción</h3>
+                <p>La ley aplicable en caso de disputa o conflicto de interpretación de los términos que conforman este aviso legal, así como cualquier cuestión relacionada con los servicios del presente portal, será la ley española. Para la resolución de cualquier controversia, las partes se someten a los Juzgados y Tribunales de Zaragoza.</p>
+            </div>
+        </div>
+
+        <!-- Política de Privacidad Modal -->
+        <div id="modal-privacidad" class="modal-content hidden bg-gray-900 border border-gray-700 rounded-2xl w-full max-w-4xl max-h-[85vh] overflow-hidden flex flex-col relative">
+            <div class="p-6 border-b border-gray-800 flex justify-between items-center bg-gray-900 sticky top-0 z-10">
+                <h2 class="text-2xl font-bold text-white">Política de Privacidad</h2>
+                <button onclick="closeModals()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="h-6 w-6"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto text-gray-300 space-y-4 text-sm leading-relaxed">
+                <p>En The Little Bar estamos comprometidos con la protección de la privacidad y el uso correcto de los datos personales que tratamos de nuestros usuarios. Esta política se ajusta al Reglamento General de Protección de Datos (RGPD) de la UE 2016/679 y a la Ley Orgánica 3/2018 de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).</p>
+
+                <h3 class="text-lg font-bold text-white mt-4">1. Responsable del Tratamiento</h3>
+                <p>Identidad: The Little Bar SL<br>Dirección: C. de la Milagrosa, 7, local 10, Delicias, 50009 Zaragoza</p>
+
+                <h3 class="text-lg font-bold text-white mt-4">2. Finalidad del Tratamiento de los Datos</h3>
+                <p>Sus datos personales se recaban con la finalidad de gestionar adecuadamente la navegación a través del sitio web, así como para gestionar consultas, reservas o peticiones que el Usuario realice a través de los canales de contacto.</p>
+                <p>No elaboraremos perfiles comerciales en base a la información facilitada sin su consentimiento previo y expreso, ni tomaremos decisiones automatizadas en base a dicho perfil.</p>
+
+                <h3 class="text-lg font-bold text-white mt-4">3. Conservación de los Datos</h3>
+                <p>Los datos personales proporcionados se conservarán mientras se mantenga la relación comercial o no se solicite su supresión por el interesado, y durante el plazo por el cual pudieran derivarse responsabilidades legales por los servicios prestados.</p>
+
+                <h3 class="text-lg font-bold text-white mt-4">4. Legitimación</h3>
+                <p>El tratamiento de sus datos se realiza con las siguientes bases jurídicas que legitiman el mismo:</p>
+                <ul class="list-disc pl-5 space-y-1 text-gray-400">
+                    <li>El consentimiento libre, específico, informado e inequívoco del Usuario, puesto que le informamos poniendo a su disposición la presente política de privacidad.</li>
+                    <li>La ejecución de un contrato o precontrato en caso de que contrate nuestros servicios (ej. reservas).</li>
+                </ul>
+
+                <h3 class="text-lg font-bold text-white mt-4">5. Destinatarios de los Datos</h3>
+                <p>Los datos no se cederán a terceros ajenos a The Little Bar, salvo obligación legal. No realizamos transferencias internacionales de datos fuera del Espacio Económico Europeo.</p>
+
+                <h3 class="text-lg font-bold text-white mt-4">6. Derechos de los Usuarios (Derechos ARCO)</h3>
+                <p>Toda persona tiene derecho a obtener confirmación sobre si estamos tratando datos personales que les conciernan o no. Las personas interesadas tienen derecho a:</p>
+                <ul class="list-disc pl-5 space-y-1 text-gray-400">
+                    <li>Solicitar el acceso a los datos personales relativos al interesado.</li>
+                    <li>Solicitar su rectificación o supresión.</li>
+                    <li>Solicitar la limitación de su tratamiento.</li>
+                    <li>Oponerse al tratamiento.</li>
+                    <li>Solicitar la portabilidad de los datos.</li>
+                </ul>
+                <p>Para el ejercicio de estos derechos, puede dirigirse por escrito a nuestra dirección física adjuntando copia de su DNI o documento equivalente.</p>
+            </div>
+        </div>
+
+        <!-- Política de Cookies Modal -->
+        <div id="modal-cookies" class="modal-content hidden bg-gray-900 border border-gray-700 rounded-2xl w-full max-w-4xl max-h-[85vh] overflow-hidden flex flex-col relative">
+            <div class="p-6 border-b border-gray-800 flex justify-between items-center bg-gray-900 sticky top-0 z-10">
+                <h2 class="text-2xl font-bold text-white">Política de Cookies</h2>
+                <button onclick="closeModals()" class="text-gray-400 hover:text-white"><i data-lucide="x" class="h-6 w-6"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto text-gray-300 space-y-4 text-sm leading-relaxed">
+                <p>En cumplimiento con la normativa vigente en materia de protección de datos (LSSI, RGPD), The Little Bar informa sobre el uso de cookies en su sitio web.</p>
+
+                <h3 class="text-lg font-bold text-white mt-4">1. ¿Qué son las cookies?</h3>
+                <p>Una cookie es un fichero que se descarga en su ordenador/smartphone/tablet al acceder a determinadas páginas web. Las cookies permiten a una página web, entre otras cosas, almacenar y recuperar información sobre los hábitos de navegación de un usuario o de su equipo y, dependiendo de la información que contengan y de la forma en que utilice su equipo, pueden utilizarse para reconocer al usuario.</p>
+
+                <h3 class="text-lg font-bold text-white mt-4">2. ¿Qué tipos de cookies utiliza esta página web?</h3>
+                <ul class="list-disc pl-5 space-y-2 text-gray-400">
+                    <li><strong>Cookies técnicas (necesarias):</strong> Son aquellas que permiten al usuario la navegación a través de una página web, plataforma o aplicación y la utilización de las diferentes opciones o servicios que en ella existan (por ejemplo, controlar el tráfico, identificar la sesión, etc.).</li>
+                    <li><strong>Cookies de análisis:</strong> Son aquellas que, bien tratadas por nosotros o por terceros, nos permiten cuantificar el número de usuarios y así realizar la medición y análisis estadístico de la utilización que hacen los usuarios del servicio ofertado. (Ejemplo: Google Analytics).</li>
+                    <li><strong>Cookies de personalización:</strong> Permiten al usuario acceder al servicio con algunas características de carácter general predefinidas (ej. el idioma).</li>
+                </ul>
+
+                <h3 class="text-lg font-bold text-white mt-4">3. Gestión y Desactivación de Cookies</h3>
+                <p>Puede usted permitir, bloquear o eliminar las cookies instaladas en su equipo mediante la configuración de las opciones del navegador instalado en su ordenador. A continuación le ofrecemos enlaces con información sobre cómo gestionar las cookies en los navegadores más utilizados:</p>
+                <ul class="list-disc pl-5 space-y-1 text-gray-400 mt-2">
+                    <li><strong>Google Chrome:</strong> Configuración -> Privacidad y seguridad -> Cookies y otros datos de sitios.</li>
+                    <li><strong>Mozilla Firefox:</strong> Opciones -> Privacidad & Seguridad -> Cookies y datos del sitio.</li>
+                    <li><strong>Safari:</strong> Preferencias -> Privacidad -> Bloquear todas las cookies.</li>
+                    <li><strong>Microsoft Edge:</strong> Configuración -> Permisos del sitio -> Cookies y datos del sitio.</li>
+                </ul>
+
+                <h3 class="text-lg font-bold text-white mt-4">4. Consecuencias de deshabilitar las cookies</h3>
+                <p>Si desactiva las cookies, es posible que no pueda hacer uso de todas las funcionalidades de la web (por ejemplo, recordar preferencias de visualización). Las cookies técnicas son estrictamente necesarias para el funcionamiento del portal.</p>
+
+                <h3 class="text-lg font-bold text-white mt-4">5. Actualización de la Política</h3>
+                <p>The Little Bar puede modificar esta Política de Cookies en función de exigencias legislativas, reglamentarias, o con la finalidad de adaptar dicha política a las instrucciones dictadas por la Agencia Española de Protección de Datos.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Modals Logic
+        const backdrop = document.getElementById('modal-backdrop');
+        const modals = document.querySelectorAll('.modal-content');
+
+        function openModal(modalId) {
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            backdrop.classList.remove('hidden');
+            
+            // Hide all modals first
+            modals.forEach(m => {
+                m.classList.add('hidden');
+                m.classList.remove('modal-enter');
+            });
+
+            // Show specific modal
+            const targetModal = document.getElementById(modalId);
+            targetModal.classList.remove('hidden');
+            targetModal.classList.add('modal-enter');
+        }
+
+        function closeModals() {
+            // Add exit animation class to visible modal
+            const visibleModal = Array.from(modals).find(m => !m.classList.contains('hidden'));
+            
+            if (visibleModal) {
+                visibleModal.classList.remove('modal-enter');
+                visibleModal.classList.add('modal-exit');
+                
+                // Wait for animation to finish
+                setTimeout(() => {
+                    backdrop.classList.add('hidden');
+                    visibleModal.classList.add('hidden');
+                    visibleModal.classList.remove('modal-exit');
+                    document.body.style.overflow = 'auto'; // Restore scrolling
+                }, 250);
+            } else {
+                backdrop.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close modal when clicking on backdrop
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) {
+                closeModals();
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) {
+                closeModals();
+            }
+        });
+    </script>
+</body>
+</html>
